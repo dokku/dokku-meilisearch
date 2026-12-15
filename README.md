@@ -1,6 +1,6 @@
 # dokku meilisearch [![Build Status](https://img.shields.io/github/actions/workflow/status/dokku/dokku-meilisearch/ci.yml?branch=master&style=flat-square "Build Status")](https://github.com/dokku/dokku-meilisearch/actions/workflows/ci.yml?query=branch%3Amaster) [![IRC Network](https://img.shields.io/badge/irc-libera-blue.svg?style=flat-square "IRC Libera")](https://webchat.libera.chat/?channels=dokku)
 
-Official meilisearch plugin for dokku. Currently defaults to installing [getmeili/meilisearch v1.59.0](https://hub.docker.com/r/getmeili/meilisearch/).
+Official meilisearch plugin for dokku. Currently defaults to installing [getmeili/meilisearch v1.60.1](https://hub.docker.com/r/getmeili/meilisearch/).
 
 ## Requirements
 
@@ -66,6 +66,7 @@ flags:
 - `-c|--config-options <string>`: extra arguments for the process the service container runs, not docker flags; use mount for mounts
 - `-C|--custom-env <string>`: semi-colon delimited environment variables to start the service with
 - `--definition <string>`: the definition to run the service on, instead of the one its image and version resolve to
+- `--enabled-plugins <string>`: a comma-separated list of the plugins the datastore runs, or all for every plugin its image ships, for datastores that choose their plugins (default: the datastore's default list)
 - `-i|--image <string>`: the image name to start the service with
 - `-I|--image-version <string>`: the image version to start the service with
 - `-N|--initial-network <string>`: the initial network to attach the service to
@@ -93,7 +94,7 @@ dokku meilisearch:create lollipop
 You can also specify the image and image version to use for the service. It *must* be compatible with the getmeili/meilisearch image.
 
 ```shell
-dokku meilisearch:create lollipop --image "getmeili/meilisearch" --image-version "v1.59.0"
+dokku meilisearch:create lollipop --image "getmeili/meilisearch" --image-version "v1.60.1"
 ```
 
 An image other than getmeili/meilisearch has no version to fall back on, because the version this plugin pins belongs to getmeili/meilisearch, so name one alongside it.
@@ -207,6 +208,7 @@ flags:
 - `--databases`: show the databases an app can be linked to in the service, space separated
 - `--definition`: show the definition the service was created with
 - `--dsn`: show the service DSN
+- `--enabled-plugins`: show the plugins the service runs, all when it runs every plugin its image ships
 - `--export-args`: show the extra arguments every export of the service is run with
 - `--expose-host`: show the host the exposed DSN names
 - `--expose-mode`: show whether exposed ports are published through an ambassador or directly by the service container
