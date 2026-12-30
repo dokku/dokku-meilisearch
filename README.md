@@ -1169,6 +1169,10 @@ The service name is asked for before anything is deleted, unless --force is give
 dokku meilisearch:reset lollipop --force
 ```
 
+### Sharing a single container between several apps
+
+Giving each app a database or a user of its own within one Meilisearch service is not supported. Every app linked to a service is given the same url and shares everything in it, so create a service, which is a container of its own, for each app that needs to be kept apart.
+
 ### Service properties
 
 Every setting a service has after it is created, other than its image, its mounts, its labels and its backup schedule, each of which has a command of its own, is changed with `dokku meilisearch:set lollipop <key> <value>`, and cleared by giving no value. `dokku meilisearch:info lollipop` reports each of them, with a credential reported as a fingerprint rather than its value. A setting the container is made with only reaches it once the container is built again, and `set` warns when that is the case: `dokku meilisearch:restart` keeps the container the service has, so use `dokku meilisearch:stop` and then `dokku meilisearch:start`. Passing `--allow-restart` to `set` does that, or the `reexpose` an expose setting takes, whenever the value changed, and leaves the service alone when it did not.
